@@ -1,8 +1,10 @@
 """自然语言需求解析：中文自由文本 -> 结构化 TIA 参数（规则版）。
 
 本模块是确定性规则解析器，只用 Python 标准库，不调用任何大模型。
-大模型接口见文末 `parse_with_llm()`：它只是一个留出的接口，
-当前未接入任何模型，调用会明确报错，绝不谎称已接入。
+大模型解析见 `echem_agent/llm_parse.py`（DeepSeek，模型 deepseek-chat）：
+`parse_with_llm()` 已实现并委托给它；但截至 2026-12-16 尚未真实验证
+（用户 API key 还没填，本机未调过一次真实 DeepSeek API），默认解析
+仍是本模块的规则版，只有显式 `--llm deepseek` 时才走大模型。
 
 能解析的参数（对应 cases/*.json 的字段）：
   full_scale_current_nA  满量程电流（关键参数，nA）
@@ -293,14 +295,14 @@ def to_case(parsed: dict, name: str = "nl-text",
     }
 
 
-def parse_with_llm(text: str, client=None):
-    """大模型解析接口（留出，未接入）。
+def parse_with_llm(text: str, client=None, api_key=None, request_fn=None):
+    """大模型解析接口（已接 DeepSeek，见 `echem_agent/llm_parse.py`）。
 
-    设计：未来可接一个大模型客户端做自由文本解析，再用本模块的
-    确定性规则做校验（单位换算、范围取最大值、关键参数缺失时追问）。
-    当前状态：未接入任何模型。调用本函数会明确抛 NotImplementedError，
-    不返回假装解析成功的假结果。
+    默认走 DeepSeek（模型 deepseek-chat，key 从环境变量 DEEPSEEK_API_KEY
+    读）。key 未设置、网络失败或返回不合规时抛 `llm_parse.DeepSeekError`
+    （明确失败，不返回假结果）；调用方（`run_case.py --llm deepseek`）
+    捕获后会明确记录并回落到规则版解析。client 参数保留兼容，当前不用。
     """
-    raise NotImplementedError(
-        "大模型解析未接入：当前只有规则版 parse_natural_language()；"
-        "如需接入，请传入已配置好的模型客户端并实现调用后再做规则校验")
+    from echem_agent.llm_parse import parse_with_deepseek
+
+    return parse_with_deepseek(text, api_key=api_key, request_fn=request_fn)

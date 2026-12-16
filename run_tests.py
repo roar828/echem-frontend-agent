@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tests"))
 
+import test_llm_parse  # noqa: E402
 import test_nl_parse  # noqa: E402
 import test_rules  # noqa: E402
 import test_selection_ranges  # noqa: E402
@@ -19,7 +20,8 @@ import test_simulate  # noqa: E402
 
 
 def main():
-    modules = (test_rules, test_nl_parse, test_simulate, test_selection_ranges)
+    modules = (test_rules, test_nl_parse, test_simulate, test_selection_ranges,
+               test_llm_parse)
     fns = sorted(
         (f"{m.__name__}.{name}", fn)
         for m in modules for name, fn in vars(m).items()

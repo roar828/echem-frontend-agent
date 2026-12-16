@@ -147,10 +147,23 @@ def test_nl_to_case_rejects_unparsed():
 
 
 def test_nl_llm_not_connected():
-    """大模型接口未接入：调用须明确报错，不返回假结果。"""
+    """大模型接口已接 DeepSeek 但 key 未设置：调用须明确报错，不返回假结果。
+
+    （2026-12-16 前置实现：parse_with_llm() 不再抛 NotImplementedError，
+    而是委托给 llm_parse.parse_with_deepseek()；无 key 时抛 DeepSeekError。
+    真实验证待 key 到后做，见 acceptance.md“DeepSeek 接入（待真实验证）”。）
+    """
+    import os
+
+    from echem_agent.llm_parse import DeepSeekError
+
+    old = os.environ.pop("DEEPSEEK_API_KEY", None)
     try:
         nl_parse.parse_with_llm("测100纳安")
-    except NotImplementedError:
+    except DeepSeekError:
         pass
     else:
-        raise AssertionError("parse_with_llm 未接入时应抛 NotImplementedError")
+        raise AssertionError("无 key 时 parse_with_llm 应抛 DeepSeekError")
+    finally:
+        if old is not None:
+            os.environ["DEEPSEEK_API_KEY"] = old

@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from echem_agent import checks, generate, nl_parse
+from echem_agent import checks, generate, llm_parse, nl_parse
 from echem_agent.cli import LcedaCli
 from echem_agent.selection import select_opamp, select_tia
 
@@ -498,8 +498,13 @@ def main():
     ap.add_argument("case", nargs="?", help="案例 JSON，如 cases/case1-nano.json")
     ap.add_argument("--text", help="自然语言需求，如 \"三电极，测 ±100 nA，带宽 1kHz，±5V\"")
     ap.add_argument("--text-file", help="从文本文件读入自然语言需求（UTF-8）")
+    ap.add_argument("--llm", choices=["deepseek"],
+                    help="先用大模型解析自然语言（目前只支持 deepseek，模型 deepseek-chat，"
+                         "key 从环境变量 DEEPSEEK_API_KEY 读）；失败时明确记录并回落到规则版解析")
     ap.add_argument("--keep-gui", action="store_true", help="跑完不关 GUI（调试用）")
     args = ap.parse_args()
+    if args.llm and not (args.text or args.text_file):
+        ap.error("--llm 只能与 --text / --text-file 联用（大模型只负责解析自然语言）")
     if bool(args.case) == bool(args.text or args.text_file):
         ap.error("须二选一：给一个案例 JSON，或给 --text / --text-file")
     if args.text and args.text_file:
@@ -507,8 +512,13 @@ def main():
     parsed = None
     if args.text or args.text_file:
         text = args.text if args.text else Path(args.text_file).read_text(encoding="utf-8")
-        parsed = nl_parse.parse_natural_language(text)
+        parsed, parse_source, fallback_reason = llm_parse.parse_with_fallback(
+            text, llm=args.llm)
         print(f"自然语言输入：{parsed['text']}")
+        print(f"解析来源：{parse_source}"
+              + (f"（模型 deepseek-chat）" if parse_source == "deepseek" else "（规则版）"))
+        if fallback_reason:
+            print(f"  [回落] {fallback_reason}")
         if parsed["ok"]:
             print(f"解析结果：{json.dumps(parsed['params'], ensure_ascii=False)}")
         for a in parsed["assumptions"]:
