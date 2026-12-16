@@ -1,0 +1,1 @@
+{"bury":["missing_feedback_capacitor","reference_electrode_floating","bom_missing_supplier_id"],"description":"故意埋坑工程：反馈电容缺失、参比电极悬空、BOM 器件缺 C 编号；体检须逐条报出并定位","full_scale_current_nA":100,"name":"case2-bad","project_name":"EChemCase2","sensor":"three-electrode","supply":"+-5V","target_bandwidth_hz":1000,"vout_full_scale_V":1.0}

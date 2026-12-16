@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "RC0603JR-07100KL",
+   "uuid": "366298d77cad4cdea2a255dd9b69714a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C100048",
+   "footprint": "R0603"
+  },
+  {
+   "name": "RC0603FR-07100KL",
+   "uuid": "7696e5ef97934e7985ae08c81ed833f2",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C14675",
+   "footprint": "R0603"
+  },
+  {
+   "name": "AC0603FR-07100KL",
+   "uuid": "60655514cda549d28bb3d50a4057aa06",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C116674",
+   "footprint": "R0603"
+  },
+  {
+   "name": "RC0603JR-07100RL",
+   "uuid": "70288d9a16104dc297cddafd27e98f4e",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C110091",
+   "footprint": "R0603"
+  },
+  {
+   "name": "AC0603JR-07100RL",
+   "uuid": "520bb5752f8246ea9e4b62329df18c22",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C144627",
+   "footprint": "R0603"
+  }
+ ],
+ "logs": [],
+ "durationMs": 13225
+}

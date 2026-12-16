@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "value": {
+  "status": "{\"jobId\":\"fe-auto-mxpzfkd3-sugx72\",\"state\":\"completed\",\"progress\":100,\"partial\":false}",
+  "e": null
+ },
+ "logs": [],
+ "durationMs": 2
+}

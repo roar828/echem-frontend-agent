@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "0603CG150J500NT",
+   "uuid": "012b1fdfcba94f8bbcf37328b5890d88",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C91703",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL21C150JBANNNC",
+   "uuid": "0d5f45c3b4784a09a83e4978ce9f45ec",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1794",
+   "footprint": "C0805"
+  },
+  {
+   "name": "GRM1555C1H150JA01D",
+   "uuid": "1924f83398c441cb96fe8cbd055785de",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C76950",
+   "footprint": "C0402"
+  },
+  {
+   "name": "GRM0335C1H150JA01D",
+   "uuid": "20de26a0d52f40d8bad57b0a89b464d3",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C85891",
+   "footprint": "C0201"
+  },
+  {
+   "name": "GJM1555C1H150FB01D",
+   "uuid": "29a7ba238963491683a3ec4340db14ab",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C441742",
+   "footprint": "C0402"
+  }
+ ],
+ "logs": [],
+ "durationMs": 319
+}

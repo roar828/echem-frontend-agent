@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "value": "{\"ok\":true,\"value\":{\"primitiveId\":\"ff41feb50fffa2aa\",\"designator\":\"R1\",\"x\":120,\"y\":210,\"rotation\":90,\"mirror\":false,\"subPartName\":\"电阻.1\",\"properties\":{\"Convert to PCB\":\"yes\",\"Add into BOM\":\"yes\",\"Designator\":\"R1\",\"Supplier Footprint\":\"0603\",\"Symbol\":\"5a23caf59ed82e26\",\"Footprint\":\"e31a724d2bc60f35\",\"3D Model\":\"fc143cca1e79419f9cd78b61e9279f08\",\"3D Model Title\":\"R0603\",\"3D Model Transform\":\"31.8897,63.7794,0,90,0,0,0,0,0\",\"Value\":\"10K\",\"Name\":\"={Value}\",\"Description\":\"\",\"Device\":\"2f5422ef5f858660\",\"Unique ID\":\"gge2\",\"Reuse Block\":\"\",\"Group ID\":\"\",\"Channel ID\":\"\"},\"pins\":[{\"pinId\":\"ff41feb50fffa2aa-e17\",\"pinNumber\":\"2\",\"pinName\":\"2\",\"x\":120,\"y\":230},{\"pinId\":\"ff41feb50fffa2aa-e29\",\"pinNumber\":\"1\",\"pinName\":\"1\",\"x\":120,\"y\":190}]}}",
+ "logs": [],
+ "durationMs": 10
+}

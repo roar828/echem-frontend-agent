@@ -1,0 +1,39 @@
+{
+ "case": "case1-nano",
+ "started": "2026-12-16T10:11:17.138961",
+ "steps": {},
+ "checks": [
+  {
+   "rule": "RF_CF_MATCH",
+   "level": "pass",
+   "message": "带宽 1061 Hz ≥ 目标 1000 Hz（Rf=1e+07Ω，Cf=1.5e-11F）",
+   "location": "R1/C1"
+  }
+ ],
+ "exports": {},
+ "selection": {
+  "opamp": "OPA2134",
+  "opamp_part": "OPA2134UA/2K5",
+  "opamp_supplier_id": "C87361",
+  "opamp_search_keyword": "OPA2134",
+  "rf_ohm": 10000000.0,
+  "rf_label": "10M",
+  "cf_farad": 1.5e-11,
+  "cf_label": "15pF",
+  "cf_max_farad": 1.5915494309189532e-11,
+  "bandwidth_hz": 1061.0329539459688,
+  "target_bandwidth_hz": 1000,
+  "vout_full_scale_v": 1.0,
+  "bias_offset_v": 4.9999999999999996e-05,
+  "bias_offset_pct_of_fs": 0.004999999999999999,
+  "resistor_search_keywords": [
+   "10M",
+   "RC0603JR-0710M"
+  ],
+  "capacitor_search_keywords": [
+   "15pF"
+  ]
+ },
+ "verdict": "error",
+ "error": "RuntimeError: doctor 未连上桥接：{'ok': True, 'value': {'endpoint': 'JLCEDAPro9a31e853', 'connected': True, 'bridgeVersion': '4.1.128.eafc08c8', 'versionMatch': True, 'resultChannel': True}, 'logs': [], 'durationMs': 50}"
+}

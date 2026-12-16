@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "value": {
+  "drcCount": 0,
+  "drc": [],
+  "dErr": null,
+  "passed": true,
+  "pErr": null,
+  "lines": {
+   "count": 47
+  }
+ },
+ "logs": [],
+ "durationMs": 5426
+}

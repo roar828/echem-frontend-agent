@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "TL072CP",
+   "uuid": "05340458cf9b4d79b342bfbcbe5db9df",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C7236",
+   "footprint": "DIP-8_L9.6-W6.4-P2.54-LS7.6-BL-1"
+  },
+  {
+   "name": "TL072IDR",
+   "uuid": "289727a0f0e347d4a44cb85208f7923c",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C6962",
+   "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+  },
+  {
+   "name": "TL072CDT",
+   "uuid": "5d58e073eb204aa7be75cee70cf9e344",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C6961",
+   "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+  },
+  {
+   "name": "TL072IDT",
+   "uuid": "9e3dae3cd25c4622b910215499d6bccc",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C107646",
+   "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
+  },
+  {
+   "name": "TL072CDR",
+   "uuid": "a2bda6671c044d029307e1c984d43714",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C67473",
+   "footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL"
+  }
+ ],
+ "logs": [],
+ "durationMs": 3087
+}

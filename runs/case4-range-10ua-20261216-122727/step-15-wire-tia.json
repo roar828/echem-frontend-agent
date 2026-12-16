@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "value": {
+  "w1a": {
+   "ok": true,
+   "id": "c9134e53087697df"
+  },
+  "w1b": {
+   "ok": true,
+   "id": "278e75aafd171223"
+  },
+  "w2": {
+   "ok": true,
+   "id": "db4fa7d23af08f8e"
+  },
+  "w4": {
+   "ok": true,
+   "id": "8e604d2e4862f379"
+  },
+  "w3a": {
+   "ok": true,
+   "id": "e51b60734bbb0e4c"
+  },
+  "w3b": {
+   "ok": true,
+   "id": "40bd3aa112f4e1f4"
+  }
+ },
+ "logs": [],
+ "durationMs": 667
+}

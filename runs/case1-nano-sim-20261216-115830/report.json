@@ -1,0 +1,116 @@
+{
+ "case": "case1-nano",
+ "started": "2026-12-16T11:58:30.410060",
+ "selection": {
+  "opamp": "OPA2134",
+  "opamp_part": "OPA2134UA/2K5",
+  "opamp_supplier_id": "C87361",
+  "opamp_search_keyword": "OPA2134",
+  "rf_ohm": 10000000.0,
+  "rf_label": "10M",
+  "cf_farad": 1.5e-11,
+  "cf_label": "15pF",
+  "cf_max_farad": 1.5915494309189532e-11,
+  "bandwidth_hz": 1061.0329539459688,
+  "target_bandwidth_hz": 1000,
+  "vout_full_scale_v": 1.0,
+  "bias_offset_v": 4.9999999999999996e-05,
+  "bias_offset_pct_of_fs": 0.004999999999999999,
+  "opamp_en_nV_per_sqrtHz_typ": 8.0,
+  "opamp_in_fA_per_sqrtHz_typ": 3.0,
+  "opamp_open_loop_gain_db_typ": 120.0,
+  "resistor_search_keywords": [
+   "10M",
+   "RC0603JR-0710M"
+  ],
+  "capacitor_search_keywords": [
+   "15pF"
+  ]
+ },
+ "simulation": {
+  "method": "python-ac+noise+ngspice-ac",
+  "inputs": {
+   "rf_ohm": 10000000.0,
+   "cf_farad": 1.5e-11,
+   "opamp": "OPA2134",
+   "gbp_hz": 8000000.0,
+   "open_loop_gain_a0": 1000000.0,
+   "en_v_per_sqrt_hz": 8e-09,
+   "in_a_per_sqrt_hz": 3.0000000000000002e-15,
+   "cin_farad": 0.0,
+   "temp_c": 27.0,
+   "full_scale_current_a": 1e-07,
+   "vout_full_scale_v": 1.0
+  },
+  "formula_bandwidth_hz": 1061.0329539459688,
+  "ac": {
+   "f_minus3db_hz": 1060.936618052123,
+   "dc_gain_ohm": 9999985.558695344,
+   "phase_at_f3db_deg": 134.9950027960435,
+   "phase_margin_deg": 90.00005553233727,
+   "phase_margin_note": "Cin=0 时相位裕度趋近 90 度为平凡值，只看 Cin=100 pF 敏感性分析的相位裕度才有意义"
+  },
+  "bandwidth_deviation_from_formula_pct": -0.009079444091476159,
+  "ngspice": {
+   "available": true,
+   "f_minus3db_hz": 1060.9649036028902,
+   "dc_gain_db": 140.000005,
+   "n_points": 701,
+   "tool": "ngspice (batch .ac)",
+   "deviation_from_formula_pct": -0.006413593736694124,
+   "deviation_from_python_pct": 0.0026660924211528406
+  },
+  "noise": {
+   "total_output_rms_v": 1.614947665730052e-05,
+   "rf_thermal_rms_v": 1.608486687726682e-05,
+   "opamp_en_rms_v": 8.23355471265866e-07,
+   "opamp_in_rms_v": 1.1852171164962776e-06,
+   "input_referred_rms_a": 1.614947665730052e-12,
+   "pct_of_full_scale": 0.001614947665730052,
+   "integration_band_hz": [
+    0.1,
+    10609.36618052123
+   ]
+  },
+  "cin_sensitivity": {
+   "cin_farad": 1e-10,
+   "f_minus3db_hz": 1061.8691085907697,
+   "phase_margin_deg": 89.95146689577886,
+   "total_output_rms_v": 1.7160065746554392e-05,
+   "input_referred_rms_a": 1.7160065746554392e-12,
+   "pct_of_full_scale": 0.001716006574655439
+  },
+  "findings": [
+   {
+    "level": "pass",
+    "rule": "SIM_BANDWIDTH",
+    "message": "仿真带宽 1061 Hz 与公式带宽 1061 Hz 偏差 -0.0%，在 ±20% 内"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_NGSPICE_XCHECK",
+    "message": "ngspice 带宽 1061 Hz，与 Python 仿真偏差 +0.00%，与公式偏差 -0.0%"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_NOISE",
+    "message": "输入折合噪声 1.61 pA rms 占满量程 0.0016%，远低于 1.0% 阈值"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_PHASE_MARGIN_SENS",
+    "message": "敏感性分析（Cin=100 pF）：相位裕度 90.0 度，带宽 1062 Hz，噪声占满量程 0.0017%"
+   }
+  ],
+  "verdict": "pass",
+  "boundaries": [
+   "理想模型：运放为单极点模型，未含压摆率、输出摆幅、失调电压温漂、电源抑制",
+   "未含寄生参数：走线/焊盘电容电感、Cf/Rf 容差与温度系数、连接器与线缆",
+   "噪声为白噪声模型：未含 1/f 噪声（数据手册无转角频率），低频段噪声会被低估",
+   "输入电容 Cin 为假设值（基线 0，敏感性分析 100 pF），未实测传感器 + 线缆电容",
+   "未实际打板：仿真通过不等于实测通过，打板后须以实测电流阶跃与噪声谱复核"
+  ]
+ },
+ "verdict": "pass",
+ "finished": "2026-12-16T11:58:30.410074"
+}

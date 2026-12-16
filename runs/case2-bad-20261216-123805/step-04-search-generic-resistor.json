@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "电阻_Resistor",
+   "uuid": "4aba7f4f4a794515b9bc1305a186d3ae",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null
+  },
+  {
+   "name": "通用三极管(NPN)_Transistor(NPN)",
+   "uuid": "a09cfd05e75745f093fa14436bfe6217",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null
+  },
+  {
+   "name": "通用三极管(PNP)_Transistor(PNP)",
+   "uuid": "b88187737b554d2ca034250d8b2e86b0",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null
+  },
+  {
+   "name": "Res_0402",
+   "uuid": "91a2612de3e3479bbbf64adbcfa73f93",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null,
+   "footprint": "R0402"
+  },
+  {
+   "name": "Res_0603",
+   "uuid": "f61af53b8d604d888b6dd9daa1a301b0",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null,
+   "footprint": "R0603"
+  },
+  {
+   "name": "SIS412DN-T1-GE3",
+   "uuid": "98fb15d6b94448378c00fb0243857479",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C111309",
+   "footprint": "POWERPAK-1212-8_L3.0-W3.0-P0.65-LS3.3-BL"
+  },
+  {
+   "name": "DS1033-15MUNSiSS",
+   "uuid": "88d1d0277bbf4424a5443f8f08442b50",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C77828",
+   "footprint": "DSUB-TH_DS1033-15MUNSISS"
+  },
+  {
+   "name": "DS1033-09FUNSiSS-CT",
+   "uuid": "9527acdbc3ae4d92b3c1365bd7aa0168",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C75748",
+   "footprint": "DSUB-TH_DS1033-09FUNSISS-CT"
+  },
+  {
+   "name": "DS1033-09MUNSiSS",
+   "uuid": "aa3e69a2046b48a69a7701ba6ae1efe1",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C75746",
+   "footprint": "DSUB-TH_DS1033-09MUNSISS"
+  },
+  {
+   "name": "Res_0201",
+   "uuid": "21bc68b800584b529da59dcd08ddec02",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null,
+   "footprint": "R0201"
+  }
+ ],
+ "logs": [],
+ "durationMs": 9297
+}

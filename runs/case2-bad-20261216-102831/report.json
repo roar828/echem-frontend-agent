@@ -1,0 +1,165 @@
+{
+ "case": "case2-bad",
+ "started": "2026-12-16T10:28:31.062836",
+ "steps": {},
+ "checks": [
+  {
+   "rule": "RF_CF_MATCH",
+   "level": "fail",
+   "message": "反馈电容缺失：无补偿电容，TIA 带宽/稳定性无法保证",
+   "location": "C1"
+  },
+  {
+   "rule": "NETLIST_TIA",
+   "level": "fail",
+   "message": "U1 引脚 +INA 接 ''，预期 'GND'",
+   "location": "U1"
+  },
+  {
+   "rule": "NETLIST_TIA",
+   "level": "fail",
+   "message": "C1 不在网表中",
+   "location": "C1"
+  },
+  {
+   "rule": "REF_INPUT",
+   "level": "fail",
+   "message": "参比电极输入 +INA 接 ''，未接参考地 GND",
+   "location": "U1.+INA"
+  },
+  {
+   "rule": "BOM_COMPLETE",
+   "level": "fail",
+   "message": "R1 缺立创编号（supplierId=None）",
+   "location": "R1"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "info",
+   "message": "SHOWDANDLING：导线终点为网络符号引脚，属客户端 DRC 显示特性，网表正确，降级为提示",
+   "location": "电源/地网络符号"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "info",
+   "message": "SHOWDANDLING：导线终点为网络符号引脚，属客户端 DRC 显示特性，网表正确，降级为提示",
+   "location": "电源/地网络符号"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "warn",
+   "message": "DRC warn: CHECKFLOATPIN",
+   "location": ""
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "info",
+   "message": "v1 最小前端无独立去耦电容：±5V 直接供电，去耦检查留待 v2（加 C2 后检查去耦电容距电源引脚距离）",
+   "location": "电源"
+  }
+ ],
+ "exports": {},
+ "bury": [
+  "bom_missing_supplier_id",
+  "missing_feedback_capacitor",
+  "reference_electrode_floating"
+ ],
+ "selection": {
+  "opamp": "OPA2134",
+  "opamp_part": "OPA2134UA/2K5",
+  "opamp_supplier_id": "C87361",
+  "opamp_search_keyword": "OPA2134",
+  "rf_ohm": 10000000.0,
+  "rf_label": "10M",
+  "cf_farad": 1.5e-11,
+  "cf_label": "15pF",
+  "cf_max_farad": 1.5915494309189532e-11,
+  "bandwidth_hz": 1061.0329539459688,
+  "target_bandwidth_hz": 1000,
+  "vout_full_scale_v": 1.0,
+  "bias_offset_v": 4.9999999999999996e-05,
+  "bias_offset_pct_of_fs": 0.004999999999999999,
+  "resistor_search_keywords": [
+   "10M",
+   "RC0603JR-0710M"
+  ],
+  "capacitor_search_keywords": [
+   "15pF"
+  ]
+ },
+ "parts": {
+  "U1": {
+   "name": "OPA2134UA/2K5",
+   "uuid": "9e59bbdd80084ca1b4a1e536ba4b443a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C87361",
+   "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
+  },
+  "R1": {
+   "name": "Res_0603",
+   "uuid": "f61af53b8d604d888b6dd9daa1a301b0",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": null,
+   "footprint": "R0603"
+  }
+ },
+ "netlist": {
+  "U1": {
+   "OUTA": "OUT",
+   "-INA": "IN",
+   "+INA": "",
+   "V-": "-5V",
+   "+INB": "",
+   "-INB": "",
+   "OUTB": "",
+   "V+": "+5V"
+  },
+  "R1": {
+   "1": "IN",
+   "2": "OUT"
+  }
+ },
+ "sch_drc": {
+  "violations": [
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "3912782bb4b66dc2",
+      "sheet": "f7a380adac1d285c",
+      "name": "$2N5"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "f1b4a87850624d59",
+      "sheet": "f7a380adac1d285c",
+      "name": "$2N6"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+     {
+      "primitiveId": "102c72ce430cf65e-e12",
+      "sheet": "f7a380adac1d285c",
+      "designator": "U1",
+      "name": "3"
+     }
+    ]
+   }
+  ],
+  "passed_strict": false
+ },
+ "verdict": "fail",
+ "export_blocked": true,
+ "export_blocked_reason": "体检 verdict=fail，未通过：不转 PCB、不导出 Gerber/BOM",
+ "finished": "2026-12-16T10:30:00.542264"
+}

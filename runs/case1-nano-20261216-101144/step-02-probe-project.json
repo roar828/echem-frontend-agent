@@ -1,0 +1,10 @@
+{
+ "ok": false,
+ "error": {
+  "code": "EXECUTION_ERROR",
+  "message": "Cannot read properties of undefined (reading 'slice')",
+  "cause": {
+   "name": "TypeError"
+  }
+ }
+}

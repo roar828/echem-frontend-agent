@@ -1,0 +1,77 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "CL10B104JB8NNNC",
+   "uuid": "469b91dcef33439cafcae037279b4d7e",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C24452",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B104KC8NNNC",
+   "uuid": "8066e903479443979d324fe4afaaa1b4",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C15725",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B104KA8NNNC",
+   "uuid": "a1f92d7d9ec64592be8467a6f8b4dad0",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1590",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B104KO8NNNC",
+   "uuid": "a60be6c3b20f48a8b3a0ffb5f78226d9",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C66501",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B104KB8NNNC",
+   "uuid": "ac7072e4a0764739a31216c96ed3c9cc",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1591",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B104KB8WPNC",
+   "uuid": "f7208bab3d9447fbbb3e18a114eb91d5",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C307348",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B103KB8NNNC",
+   "uuid": "03a827702a5d447dbe9d3571f0aad427",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1589",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B101KB8NNNC",
+   "uuid": "0a57552196fe4ea19abf09526e49aecb",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C346186",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B103KC8NNNC",
+   "uuid": "288b811a97bf4cc48506efb6e8f7b02c",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C84709",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B102KB8NNNL",
+   "uuid": "3415acc4dc294b69b958fbea31aa873b",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C377757",
+   "footprint": "C0603"
+  }
+ ],
+ "logs": [],
+ "durationMs": 1123
+}

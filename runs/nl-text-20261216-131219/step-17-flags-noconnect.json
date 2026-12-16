@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "value": {
+  "flagVCC": {
+   "ok": true,
+   "value": {
+    "primitiveId": "3d3760247881d6e3"
+   }
+  },
+  "flagVEE": {
+   "ok": true,
+   "value": {
+    "primitiveId": "5814470a500df5ea"
+   }
+  },
+  "flagGND": {
+   "ok": true,
+   "value": {
+    "primitiveId": "4db6a51853dbaf54"
+   }
+  },
+  "wireGND": {
+   "ok": true,
+   "value": {
+    "primitiveId": "c2211d68c37d08d8",
+    "net": "GND"
+   }
+  },
+  "wireVCC": {
+   "ok": true,
+   "value": {
+    "primitiveId": "5a8999c30aa33283",
+    "net": "+5V"
+   }
+  },
+  "wireVEE": {
+   "ok": true,
+   "value": {
+    "primitiveId": "8fc138da02247d04",
+    "net": "-5V"
+   }
+  },
+  "nc-96703daf2f5e1498-e20": {
+   "ok": true,
+   "value": {
+    "primitiveId": "96703daf2f5e1498",
+    "pinId": "96703daf2f5e1498-e20",
+    "noConnect": true
+   }
+  },
+  "nc-96703daf2f5e1498-e24": {
+   "ok": true,
+   "value": {
+    "primitiveId": "96703daf2f5e1498",
+    "pinId": "96703daf2f5e1498-e24",
+    "noConnect": true
+   }
+  },
+  "nc-96703daf2f5e1498-e28": {
+   "ok": true,
+   "value": {
+    "primitiveId": "96703daf2f5e1498",
+    "pinId": "96703daf2f5e1498-e28",
+    "noConnect": true
+   }
+  }
+ },
+ "logs": [],
+ "durationMs": 8206
+}

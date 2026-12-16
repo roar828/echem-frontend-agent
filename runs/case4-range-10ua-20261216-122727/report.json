@@ -1,0 +1,508 @@
+{
+ "case": "case4-range-10ua",
+ "started": "2026-12-16T12:27:27.034603",
+ "steps": {},
+ "checks": [
+  {
+   "rule": "RANGE_SWITCH",
+   "level": "pass",
+   "message": "100nA档：OPA2134 Rf=10M Cf=15pF，仿真带宽 1061Hz（目标 1000Hz），噪声占满量程 0.0016%，开关 ADG719 Ron 误差 0.0000%，漏电流占满量程 0.0300%",
+   "location": "100nA"
+  },
+  {
+   "rule": "RANGE_SWITCH",
+   "level": "pass",
+   "message": "10uA档：OPA2134 Rf=100k Cf=150pF，仿真带宽 10609Hz（目标 10000Hz），噪声占满量程 0.0006%，开关 ADG719 Ron 误差 0.0025%，漏电流占满量程 0.0003%",
+   "location": "10uA"
+  },
+  {
+   "rule": "RANGE_SWITCH",
+   "level": "pass",
+   "message": "1mA档：OPA2134 Rf=1k Cf=15nF，仿真带宽 10609Hz（目标 10000Hz），噪声占满量程 0.0003%，开关 ADG719 Ron 误差 0.2500%，漏电流占满量程 0.0000%",
+   "location": "1mA"
+  },
+  {
+   "rule": "RF_CF_MATCH",
+   "level": "pass",
+   "message": "带宽 10610 Hz ≥ 目标 10000 Hz（Rf=100000Ω，Cf=1.5e-10F）",
+   "location": "R1/C1"
+  },
+  {
+   "rule": "NETLIST_TIA",
+   "level": "pass",
+   "message": "TIA 接法网表与预期一致",
+   "location": "U1/R1/C1/C2/C3"
+  },
+  {
+   "rule": "REF_INPUT",
+   "level": "pass",
+   "message": "参比电极 +INA 接 GND",
+   "location": "U1.+INA"
+  },
+  {
+   "rule": "BOM_COMPLETE",
+   "level": "pass",
+   "message": "BOM 齐全：5 个器件均有 C 编号与 Device/Footprint",
+   "location": "BOM"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "pass",
+   "message": "原理图 DRC 0 违规",
+   "location": ""
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "pass",
+   "message": "去耦电容 C2 跨 ['+5V', 'GND']，接法正确",
+   "location": "C2"
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "pass",
+   "message": "去耦电容 C3 跨 ['-5V', 'GND']，接法正确",
+   "location": "C3"
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "info",
+   "message": "模拟/数字地划分：v1 最小前端无数字部分（无 MCU/ADC、无 DGND 网络），划分检查不适用；后续加入数字部分时，须单点接地并复查 DGND 回流",
+   "location": "地划分"
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "pass",
+   "message": "去耦电容 C2 距 U1 原点 200mil ≤ 800mil（器件原点距离代理，非焊盘中心距；PCB 坐标单位 mil）",
+   "location": "C2"
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "pass",
+   "message": "去耦电容 C3 距 U1 原点 182mil ≤ 800mil（器件原点距离代理，非焊盘中心距；PCB 坐标单位 mil）",
+   "location": "C3"
+  },
+  {
+   "rule": "PCB_DRC",
+   "level": "pass",
+   "message": "PCB DRC 0 违规",
+   "location": ""
+  }
+ ],
+ "exports": {
+  "gerber": {
+   "file": "EChemCase4_Gerber",
+   "size": 16198,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case4-range-10ua-20261216-122727/exports/EChemCase4_Gerber",
+   "files": [
+    "Gerber_TopLayer.GTL",
+    "Gerber_BottomLayer.GBL",
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_BoardOutlineLayer.GKO",
+    "Gerber_DocumentLayer.GDL",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Drill_PTH_Through.DRL",
+    "Drill_PTH_Through_Via.DRL",
+    "FlyingProbeTesting.json",
+    "PCB下单必读.txt"
+   ],
+   "gtl_has_trace": true
+  },
+  "bom_pcb": {
+   "file": "EChemCase4_BOM_PCB.xlsx",
+   "size": 7027,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case4-range-10ua-20261216-122727/exports/EChemCase4_BOM_PCB.xlsx",
+   "contains_opamp": true
+  },
+  "bom_sch": {
+   "file": "EChemCase4_BOM_SCH.xlsx",
+   "size": 7021,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case4-range-10ua-20261216-122727/exports/EChemCase4_BOM_SCH.xlsx",
+   "contains_opamp": true
+  }
+ },
+ "bury": [],
+ "selection": {
+  "opamp": "LF353",
+  "opamp_part": "LF353DR",
+  "opamp_supplier_id": "C7918",
+  "opamp_search_keyword": "LF353",
+  "rf_ohm": 99999.99999999999,
+  "rf_label": "100k",
+  "cf_farad": 1.5e-10,
+  "cf_label": "150pF",
+  "cf_max_farad": 1.5915494309189535e-10,
+  "bandwidth_hz": 10610.32953945969,
+  "target_bandwidth_hz": 10000,
+  "vout_full_scale_v": 1.0,
+  "bias_offset_v": 4.9999999999999996e-06,
+  "bias_offset_pct_of_fs": 0.0005,
+  "opamp_en_nV_per_sqrtHz_typ": 25.0,
+  "opamp_in_fA_per_sqrtHz_typ": 10.0,
+  "opamp_open_loop_gain_db_typ": 100.0,
+  "opamp_gbp_mhz": 4.0,
+  "opamp_max_supply_total_v": 36.0,
+  "opamp_pin_names": {
+   "OUTA": "1OUT",
+   "-INA": "1IN-",
+   "+INA": "1IN+",
+   "V-": "VCC-",
+   "V+": "VCC+",
+   "+INB": "2IN+",
+   "-INB": "2IN-",
+   "OUTB": "2OUT"
+  },
+  "opamp_placeable_in_v1": true,
+  "resistor_search_keywords": [
+   "100k",
+   "RC0603JR-07100k"
+  ],
+  "capacitor_search_keywords": [
+   "150pF"
+  ]
+ },
+ "simulation": {
+  "method": "python-ac+noise+ngspice-ac",
+  "inputs": {
+   "rf_ohm": 99999.99999999999,
+   "cf_farad": 1.5e-10,
+   "opamp": "LF353",
+   "gbp_hz": 4000000.0,
+   "open_loop_gain_a0": 100000.0,
+   "en_v_per_sqrt_hz": 2.5000000000000002e-08,
+   "in_a_per_sqrt_hz": 1.0000000000000002e-14,
+   "cin_farad": 0.0,
+   "temp_c": 27.0,
+   "full_scale_current_a": 1e-05,
+   "vout_full_scale_v": 1.0
+  },
+  "formula_bandwidth_hz": 10610.32953945969,
+  "ac": {
+   "f_minus3db_hz": 10609.282300403444,
+   "dc_gain_ohm": 99998.99956586902,
+   "phase_at_f3db_deg": 134.8508627861193,
+   "phase_margin_deg": 90.0005540078992,
+   "phase_margin_note": "Cin=0 时相位裕度趋近 90 度为平凡值，只看 Cin=100 pF 敏感性分析的相位裕度才有意义"
+  },
+  "bandwidth_deviation_from_formula_pct": -0.009869995576967298,
+  "ngspice": {
+   "available": true,
+   "f_minus3db_hz": 10609.56500016708,
+   "dc_gain_db": 100.000087,
+   "n_points": 701,
+   "tool": "ngspice (batch .ac)",
+   "deviation_from_formula_pct": -0.0072056130751300875,
+   "deviation_from_python_pct": 0.0026646455022304224
+  },
+  "noise": {
+   "total_output_rms_v": 9.59553954361613e-06,
+   "rf_thermal_rms_v": 5.086479130577914e-06,
+   "opamp_en_rms_v": 8.135508649373505e-06,
+   "opamp_in_rms_v": 1.249327949942483e-07,
+   "input_referred_rms_a": 9.595539543616131e-11,
+   "pct_of_full_scale": 0.000959553954361613,
+   "integration_band_hz": [
+    0.1,
+    106092.82300403444
+   ]
+  },
+  "cin_sensitivity": {
+   "cin_farad": 1e-10,
+   "f_minus3db_hz": 10627.974973292852,
+   "phase_margin_deg": 89.90035394606184,
+   "total_output_rms_v": 1.3888463165735945e-05,
+   "input_referred_rms_a": 1.3888463165735946e-10,
+   "pct_of_full_scale": 0.0013888463165735946
+  },
+  "findings": [
+   {
+    "level": "pass",
+    "rule": "SIM_BANDWIDTH",
+    "message": "仿真带宽 10609 Hz 与公式带宽 10610 Hz 偏差 -0.0%，在 ±20% 内"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_NGSPICE_XCHECK",
+    "message": "ngspice 带宽 10610 Hz，与 Python 仿真偏差 +0.00%，与公式偏差 -0.0%"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_NOISE",
+    "message": "输入折合噪声 95.96 pA rms 占满量程 0.0010%，远低于 1.0% 阈值"
+   },
+   {
+    "level": "pass",
+    "rule": "SIM_PHASE_MARGIN_SENS",
+    "message": "敏感性分析（Cin=100 pF）：相位裕度 89.9 度，带宽 10628 Hz，噪声占满量程 0.0014%"
+   }
+  ],
+  "verdict": "pass",
+  "boundaries": [
+   "理想模型：运放为单极点模型，未含压摆率、输出摆幅、失调电压温漂、电源抑制",
+   "未含寄生参数：走线/焊盘电容电感、Cf/Rf 容差与温度系数、连接器与线缆",
+   "噪声为白噪声模型：未含 1/f 噪声（数据手册无转角频率），低频段噪声会被低估",
+   "输入电容 Cin 为假设值（基线 0，敏感性分析 100 pF），未实测传感器 + 线缆电容",
+   "未实际打板：仿真通过不等于实测通过，打板后须以实测电流阶跃与噪声谱复核"
+  ]
+ },
+ "range_switch": {
+  "switch_model": "ADG719",
+  "ranges": [
+   {
+    "range_id": "100nA",
+    "full_scale_current_a": 1e-07,
+    "target_bandwidth_hz": 1000.0,
+    "opamp": "OPA2134",
+    "opamp_part": "OPA2134UA/2K5",
+    "opamp_supplier_id": "C87361",
+    "rf_ohm": 10000000.0,
+    "rf_label": "10M",
+    "cf_farad": 1.5e-11,
+    "cf_label": "15pF",
+    "bandwidth_hz": 1061.0329539459688,
+    "sim_bandwidth_hz": 1060.936618052123,
+    "sim_noise_pct_of_full_scale": 0.001614947665730052,
+    "sim_verdict": "pass",
+    "bias_offset_pct_of_fs": 0.004999999999999999,
+    "switch": {
+     "switch_model": "ADG719",
+     "switch_source": "ADI ADG719 数据手册 Rev D（VDD=5V，25°C 典型值）",
+     "ron_ohm_typ": 2.5,
+     "ron_error_pct_of_rf": 2.5e-05,
+     "ileak_on_nA_typ": 0.01,
+     "ileak_off_nA_typ": 0.01,
+     "n_switches_total": 3,
+     "ileak_total_a": 3e-11,
+     "ileak_pct_of_full_scale": 0.030000000000000002,
+     "model_note": "假设：每档一只开关串联在该档 Rf 支路，一次只导通一只；其余档位的关断漏电流同样流入求和节点。开关未在板上实际放置，本评估为设计验证；Ron/漏电流均为数据手册 25°C 典型值，非最大值，高温与批次差异会使漏电流显著增大。"
+    },
+    "problems": [],
+    "warnings": [],
+    "verdict": "pass"
+   },
+   {
+    "range_id": "10uA",
+    "full_scale_current_a": 1e-05,
+    "target_bandwidth_hz": 10000.0,
+    "opamp": "OPA2134",
+    "opamp_part": "OPA2134UA/2K5",
+    "opamp_supplier_id": "C87361",
+    "rf_ohm": 99999.99999999999,
+    "rf_label": "100k",
+    "cf_farad": 1.5e-10,
+    "cf_label": "150pF",
+    "bandwidth_hz": 10610.32953945969,
+    "sim_bandwidth_hz": 10609.338346326445,
+    "sim_noise_pct_of_full_scale": 0.0005714344923708212,
+    "sim_verdict": "pass",
+    "bias_offset_pct_of_fs": 4.999999999999999e-05,
+    "switch": {
+     "switch_model": "ADG719",
+     "switch_source": "ADI ADG719 数据手册 Rev D（VDD=5V，25°C 典型值）",
+     "ron_ohm_typ": 2.5,
+     "ron_error_pct_of_rf": 0.0025000000000000005,
+     "ileak_on_nA_typ": 0.01,
+     "ileak_off_nA_typ": 0.01,
+     "n_switches_total": 3,
+     "ileak_total_a": 3e-11,
+     "ileak_pct_of_full_scale": 0.0003,
+     "model_note": "假设：每档一只开关串联在该档 Rf 支路，一次只导通一只；其余档位的关断漏电流同样流入求和节点。开关未在板上实际放置，本评估为设计验证；Ron/漏电流均为数据手册 25°C 典型值，非最大值，高温与批次差异会使漏电流显著增大。"
+    },
+    "problems": [],
+    "warnings": [],
+    "verdict": "pass"
+   },
+   {
+    "range_id": "1mA",
+    "full_scale_current_a": 0.001,
+    "target_bandwidth_hz": 10000.0,
+    "opamp": "OPA2134",
+    "opamp_part": "OPA2134UA/2K5",
+    "opamp_supplier_id": "C87361",
+    "rf_ohm": 1000.0,
+    "rf_label": "1k",
+    "cf_farad": 1.5000000000000002e-08,
+    "cf_label": "15nF",
+    "bandwidth_hz": 10610.32953945969,
+    "sim_bandwidth_hz": 10609.338346326445,
+    "sim_noise_pct_of_full_scale": 0.00026528368020588576,
+    "sim_verdict": "pass",
+    "bias_offset_pct_of_fs": 5e-07,
+    "switch": {
+     "switch_model": "ADG719",
+     "switch_source": "ADI ADG719 数据手册 Rev D（VDD=5V，25°C 典型值）",
+     "ron_ohm_typ": 2.5,
+     "ron_error_pct_of_rf": 0.25,
+     "ileak_on_nA_typ": 0.01,
+     "ileak_off_nA_typ": 0.01,
+     "n_switches_total": 3,
+     "ileak_total_a": 3e-11,
+     "ileak_pct_of_full_scale": 3e-06,
+     "model_note": "假设：每档一只开关串联在该档 Rf 支路，一次只导通一只；其余档位的关断漏电流同样流入求和节点。开关未在板上实际放置，本评估为设计验证；Ron/漏电流均为数据手册 25°C 典型值，非最大值，高温与批次差异会使漏电流显著增大。"
+    },
+    "problems": [],
+    "warnings": [],
+    "verdict": "pass"
+   }
+  ],
+  "verdict": "pass",
+  "note": "量程切换为选型 + 仿真评估：开关器件未在原理图/PCB 上放置，v1 板仍为单档固定 Rf；每档带宽/噪声取纯 Python 仿真，未跑 ngspice 交叉验证。"
+ },
+ "parts": {
+  "U1": {
+   "name": "LF353DR",
+   "uuid": "662038d8abb8460cbdc2d03b7ec953b4",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C7918",
+   "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+  },
+  "R1": {
+   "name": "RC0603JR-07100KL",
+   "uuid": "366298d77cad4cdea2a255dd9b69714a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C100048",
+   "footprint": "R0603"
+  },
+  "C1": {
+   "name": "CL10B151KB8NNNC",
+   "uuid": "34c105f49eca47c892f10e8b226a0538",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C170148",
+   "footprint": "C0603"
+  },
+  "C2": {
+   "name": "CL10B104KB8NNNC",
+   "uuid": "ac7072e4a0764739a31216c96ed3c9cc",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1591",
+   "footprint": "C0603"
+  },
+  "C3": {
+   "name": "CL10B104KB8NNNC",
+   "uuid": "ac7072e4a0764739a31216c96ed3c9cc",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1591",
+   "footprint": "C0603"
+  }
+ },
+ "decoupling": {
+  "part": {
+   "name": "CL10B104KB8NNNC",
+   "uuid": "ac7072e4a0764739a31216c96ed3c9cc",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1591",
+   "footprint": "C0603"
+  },
+  "C2": {
+   "placed_at": [
+    300,
+    215
+   ],
+   "pins": {
+    "1": [
+     300,
+     195
+    ],
+    "2": [
+     300,
+     235
+    ]
+   }
+  },
+  "C3": {
+   "placed_at": [
+    150,
+    140
+   ],
+   "pins": {
+    "1": [
+     150,
+     120
+    ],
+    "2": [
+     150,
+     160
+    ]
+   }
+  },
+  "pcb_distances_mil": {
+   "C2-U1": 200.180518345516,
+   "C3-U1": 182.0138959160202
+  }
+ },
+ "netlist": {
+  "U1": {
+   "1OUT": "OUT",
+   "1IN-": "IN",
+   "1IN+": "GND",
+   "VCC-": "-5V",
+   "2IN+": "",
+   "2IN-": "",
+   "2OUT": "",
+   "VCC+": "+5V"
+  },
+  "R1": {
+   "1": "IN",
+   "2": "OUT"
+  },
+  "C1": {
+   "1": "OUT",
+   "2": "IN"
+  },
+  "C2": {
+   "1": "+5V",
+   "2": "GND"
+  },
+  "C3": {
+   "1": "GND",
+   "2": "-5V"
+  }
+ },
+ "sch_drc": {
+  "violations": [],
+  "passed_strict": true
+ },
+ "pcb_netlist": {
+  "C1": {
+   "1": "OUT",
+   "2": "IN"
+  },
+  "C2": {
+   "1": "+5V",
+   "2": "GND"
+  },
+  "C3": {
+   "1": "GND",
+   "2": "-5V"
+  },
+  "R1": {
+   "1": "IN",
+   "2": "OUT"
+  },
+  "U1": {
+   "1": "OUT",
+   "2": "IN",
+   "3": "GND",
+   "4": "-5V",
+   "5": "",
+   "6": "",
+   "7": "",
+   "8": "+5V"
+  }
+ },
+ "pcb_drc": {
+  "drcCount": 0,
+  "drc": [],
+  "dErr": null,
+  "passed": true,
+  "pErr": null,
+  "lines": {
+   "count": 47
+  }
+ },
+ "verdict": "pass",
+ "finished": "2026-12-16T12:32:24.010347"
+}

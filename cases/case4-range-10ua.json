@@ -1,0 +1,1 @@
+{"description":"10uA 量程 + LF353 新运放 + 去耦电容：满量程 ±10 uA，目标带宽 10 kHz，±5 V 供电","full_scale_current_nA":10000,"name":"case4-range-10ua","opamp":"LF353","project_name":"EChemCase4","sensor":"three-electrode","supply":"+-5V","target_bandwidth_hz":10000,"vout_full_scale_V":1.0}

@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "value": {
+  "total": 8,
+  "items": [
+   {
+    "net": "IN"
+   },
+   {
+    "net": "IN"
+   },
+   {
+    "net": "OUT"
+   },
+   {
+    "net": "OUT"
+   },
+   {
+    "net": "GND"
+   },
+   {
+    "net": "GND"
+   },
+   {
+    "net": "+5V"
+   },
+   {
+    "net": "-5V"
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 1314
+}

@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "value": "{\"ok\":true,\"value\":{\"primitiveId\":\"f1f33668e66ef1d3\",\"designator\":\"C3\",\"x\":150,\"y\":140,\"rotation\":90,\"mirror\":false,\"subPartName\":\"CL10B104KB8NNNC.1\",\"properties\":{\"LCSC Part Name\":\"100nF ±10% 50V\",\"Supplier Part\":\"C1591\",\"Manufacturer\":\"SAMSUNG(三星)\",\"Manufacturer Part\":\"CL10B104KB8NNNC\",\"Supplier Footprint\":\"0603\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://atta.szlcsc.com/upload/public/pdf/source/20160103/1457707680512.pdf\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"e763a4fa75dbf002\",\"Designator\":\"C3\",\"Footprint\":\"a65d6e6bb9167203\",\"3D Model\":\"ac125912035d415993ca9572d50418b1\",\"3D Model Title\":\"C0603_L1.6-W0.8-H0.8\",\"3D Model Transform\":\"62.992,31.496,0,0,0,0,0,0,0\",\"Value\":\"100nF\",\"Tolerance\":\"±10%\",\"Voltage Rated\":\"50V\",\"Temperature Coefficient\":\"X7R\",\"Name\":\"={Value}\",\"Description\":\"容值:100nF;精度:±10%;额定电压:50V;材质(温度系数):X7R;\",\"Device\":\"382089e211a2f6f6\",\"Unique ID\":\"gge4\",\"Reuse Block\":\"\",\"Group ID\":\"\",\"Channel ID\":\"\"},\"pins\":[{\"pinId\":\"f1f33668e66ef1d3-e3\",\"pinNumber\":\"1\",\"pinName\":\"1\",\"x\":150,\"y\":120},{\"pinId\":\"f1f33668e66ef1d3-e7\",\"pinNumber\":\"2\",\"pinName\":\"2\",\"x\":150,\"y\":160}]}}",
+ "logs": [],
+ "durationMs": 7
+}

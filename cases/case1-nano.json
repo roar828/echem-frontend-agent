@@ -1,0 +1,1 @@
+{"description":"nA 级微电流三电极 TIA 前端：满量程 ±100 nA，目标带宽 1 kHz，±5 V 供电","full_scale_current_nA":100,"name":"case1-nano","project_name":"EChemCase1","sensor":"three-electrode","supply":"+-5V","target_bandwidth_hz":1000,"vout_full_scale_V":1.0}

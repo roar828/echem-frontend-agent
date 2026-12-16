@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "LF353DR",
+   "uuid": "662038d8abb8460cbdc2d03b7ec953b4",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C7918",
+   "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+  },
+  {
+   "name": "LF353P",
+   "uuid": "ae34c16f1e99426d8ba5dbe3510dda43",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C5207",
+   "footprint": "DIP-8_L10.1-W6.3-P2.54-LS7.6-BL"
+  },
+  {
+   "name": "SMAJ6.0A_C353434",
+   "uuid": "00be1b117fbf406a85a9618b2ed81070",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C353434",
+   "footprint": "SMA_L4.3-W2.5-LS5.0-RD"
+  },
+  {
+   "name": "0603N180J500CT",
+   "uuid": "0246a37b573045d79dd6dfd215b537b1",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C123538",
+   "footprint": "C0603"
+  },
+  {
+   "name": "0201CG100J500NT",
+   "uuid": "06eb7950d9a94987aa66ccec07a3373e",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C43535",
+   "footprint": "C0201"
+  }
+ ],
+ "logs": [],
+ "durationMs": 3334
+}

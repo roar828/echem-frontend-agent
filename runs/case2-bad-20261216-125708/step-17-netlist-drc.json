@@ -1,0 +1,72 @@
+{
+ "ok": true,
+ "value": {
+  "tabId": "5c0e28869a37b6d3@f529479468503a5a829a76edff8d7e883413678c8404d0010fb0eae1d9c605fe",
+  "tabErr": null,
+  "consistent": "{\"ok\":true,\"timeout\":false,\"startTime\":1797426088928,\"endTime\":1797426090416}",
+  "netlist": {
+   "U1": {
+    "OUTA": "OUT",
+    "-INA": "IN",
+    "+INA": "",
+    "V-": "-5V",
+    "+INB": "",
+    "-INB": "",
+    "OUTB": "",
+    "V+": "+5V",
+    "__props": {
+     "supplierId": "C87361",
+     "device": "7678366ab39d1272",
+     "footprint": "25c9eda99387bd8e"
+    }
+   },
+   "R1": {
+    "1": "IN",
+    "2": "OUT",
+    "__props": {
+     "supplierId": null,
+     "device": "2f5422ef5f858660",
+     "footprint": "e31a724d2bc60f35"
+    }
+   },
+   "C2": {
+    "1": "+5V",
+    "2": "GND",
+    "__props": {
+     "supplierId": "C1591",
+     "device": "00bad51ec73ce56c",
+     "footprint": "443e9eccbd98f93a"
+    }
+   },
+   "C3": {
+    "1": "GND",
+    "2": "-5V",
+    "__props": {
+     "supplierId": "C1591",
+     "device": "00bad51ec73ce56c",
+     "footprint": "443e9eccbd98f93a"
+    }
+   }
+  },
+  "nErr": null,
+  "violations": [
+   {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+     {
+      "primitiveId": "a8bdde3f47e54834-e12",
+      "sheet": "5c0e28869a37b6d3",
+      "designator": "U1",
+      "name": "3"
+     }
+    ]
+   }
+  ],
+  "vErr": null,
+  "passed": false,
+  "pErr": null
+ },
+ "logs": [],
+ "durationMs": 2652
+}

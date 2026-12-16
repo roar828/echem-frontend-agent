@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "value": {
+  "tabId": "df4bcc3b7ac86a9f@5f3b83d50875f99f0e614c370d08cc1285054bc0a0f11eae8e5ac4baa4377873",
+  "tabErr": null,
+  "consistent": "{\"ok\":true,\"timeout\":false,\"startTime\":1797416563407,\"endTime\":1797416563684}",
+  "netlist": {
+   "U1": {
+    "OUTA": "OUT",
+    "-INA": "IN",
+    "+INA": "GND",
+    "V-": "-5V",
+    "+INB": "",
+    "-INB": "",
+    "OUTB": "",
+    "V+": "+5V",
+    "__props": {
+     "supplierId": "C87361",
+     "device": "2002726693dfd077",
+     "footprint": "59286162f0dc3b77"
+    }
+   },
+   "R1": {
+    "1": "IN",
+    "2": "OUT",
+    "__props": {
+     "supplierId": "C141675",
+     "device": "e0d99b418b52cfb0",
+     "footprint": "9f818669fbe81dff"
+    }
+   },
+   "C1": {
+    "1": "IN",
+    "2": "OUT",
+    "__props": {
+     "supplierId": "C91703",
+     "device": "bdd708b72a9f9268",
+     "footprint": "6ad5dbe6352e1324"
+    }
+   }
+  },
+  "nErr": null,
+  "violations": [
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "d0e7d138a8f779e0",
+      "sheet": "df4bcc3b7ac86a9f",
+      "name": "$2N7"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "1b27b24f1ac2081f",
+      "sheet": "df4bcc3b7ac86a9f",
+      "name": "$2N8"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "efce4dd90269a55b",
+      "sheet": "df4bcc3b7ac86a9f",
+      "name": "$2N9"
+     }
+    ]
+   }
+  ],
+  "vErr": null,
+  "passed": false,
+  "pErr": null
+ },
+ "logs": [],
+ "durationMs": 519
+}

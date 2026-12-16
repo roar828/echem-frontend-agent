@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "value": {
+  "flagVCC": {
+   "ok": true,
+   "value": {
+    "primitiveId": "d0200d6bfc17b7e2"
+   }
+  },
+  "flagVEE": {
+   "ok": true,
+   "value": {
+    "primitiveId": "d39aa77f553dcc06"
+   }
+  },
+  "flagGND": {
+   "ok": true,
+   "value": {
+    "primitiveId": "e72f7fa850cc90e3"
+   }
+  },
+  "wireVCC": {
+   "ok": true,
+   "value": {
+    "primitiveId": "03a7efaf00fcf00c",
+    "net": "+5V"
+   }
+  },
+  "wireVEE": {
+   "ok": true,
+   "value": {
+    "primitiveId": "491a52786e9ac26a",
+    "net": "-5V"
+   }
+  },
+  "wireGND": {
+   "ok": true,
+   "value": {
+    "primitiveId": "e3b0ff8b9f14bd0b",
+    "net": "GND"
+   }
+  }
+ },
+ "logs": [],
+ "durationMs": 1490
+}

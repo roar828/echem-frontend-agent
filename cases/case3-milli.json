@@ -1,0 +1,1 @@
+{"description":"mA 级量程切换版本：满量程 ±1 mA，目标带宽 10 kHz，±5 V 供电","full_scale_current_nA":1000000,"name":"case3-milli","project_name":"EChemCase3","sensor":"three-electrode","supply":"+-5V","target_bandwidth_hz":10000,"vout_full_scale_V":1.0}

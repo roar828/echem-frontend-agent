@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+runs-case*.log
+# 本地客户端工程（不在仓库内，run_case.py 会在运行时重建）：
+# ~/LCEDA-Pro/projects/EChemCase{1,2,3}/
+
+# 演示视频原始分段录像（体积大、中间产物，不进仓库；成片 demo/echem-agent-demo.mp4 保留）
+demo/raw/
+# 剪辑中间件（成片生成后可删，不进仓库）
+demo/parts/

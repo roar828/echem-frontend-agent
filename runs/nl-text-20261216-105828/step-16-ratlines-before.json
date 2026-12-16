@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "value": {
+  "total": 4,
+  "items": [
+   {
+    "net": "OUT"
+   },
+   {
+    "net": "OUT"
+   },
+   {
+    "net": "IN"
+   },
+   {
+    "net": "IN"
+   }
+  ]
+ },
+ "logs": [],
+ "durationMs": 251
+}

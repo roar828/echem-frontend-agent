@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "OPA2134UA/2K5",
+   "uuid": "9e59bbdd80084ca1b4a1e536ba4b443a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C87361",
+   "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
+  },
+  {
+   "name": "1TD125BFNS001",
+   "uuid": "32c38b57b0a34be6bcb3099f9a25d576",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C213419",
+   "footprint": "OSC-TH_BD2.1-P0.70-D0.3"
+  },
+  {
+   "name": "VT1C100M0405",
+   "uuid": "4bba9d7f0b5f4a7d9edb5e3f55abe127",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C213487",
+   "footprint": "CAP-SMD_BD4.0-L4.3-W4.3-FD"
+  },
+  {
+   "name": "1ZCM08000EK0A",
+   "uuid": "5560d60a6d8c4e6c9feb6afd1790e7ef",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C213401",
+   "footprint": "CRYSTAL-SMD_L3.2-W2.5"
+  },
+  {
+   "name": "VT1E100M0405",
+   "uuid": "70bcb3e8c38741758df0583e5cdc2d6f",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C213486",
+   "footprint": "CAP-SMD_BD4.0-L4.3-W4.3-FD"
+  }
+ ],
+ "logs": [],
+ "durationMs": 7563
+}

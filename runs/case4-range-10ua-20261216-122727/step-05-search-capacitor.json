@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "value": [
+  {
+   "name": "CL10B151KB8NNNC",
+   "uuid": "34c105f49eca47c892f10e8b226a0538",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C170148",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B153KB8NNNC",
+   "uuid": "3651b49d4774485ca40f07d8803f976f",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C296713",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B154KA8NNNC",
+   "uuid": "d0ebf08f71c54cf0b2bcc3576fed50f3",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C21118",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B103KB8NNNC",
+   "uuid": "03a827702a5d447dbe9d3571f0aad427",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C1589",
+   "footprint": "C0603"
+  },
+  {
+   "name": "CL10B101KB8NNNC",
+   "uuid": "0a57552196fe4ea19abf09526e49aecb",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C346186",
+   "footprint": "C0603"
+  }
+ ],
+ "logs": [],
+ "durationMs": 1139
+}

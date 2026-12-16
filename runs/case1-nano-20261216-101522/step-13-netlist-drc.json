@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "value": {
+  "tabId": "025417f9d21ba3a9@5f3b83d50875f99f0e614c370d08cc1285054bc0a0f11eae8e5ac4baa4377873",
+  "tabErr": null,
+  "consistent": "{\"ok\":true,\"timeout\":false,\"startTime\":1797416214690,\"endTime\":1797416214814}",
+  "netlist": {
+   "U1": {
+    "OUTA": "OUT",
+    "-INA": "IN",
+    "+INA": "GND",
+    "V-": "-5V",
+    "+INB": "",
+    "-INB": "",
+    "OUTB": "",
+    "V+": "+5V",
+    "__props": {
+     "supplierId": "C87361",
+     "device": "f57ac67c5accb135",
+     "footprint": "253cb8181eaf2ae5"
+    }
+   },
+   "R1": {
+    "1": "IN",
+    "2": "OUT",
+    "__props": {
+     "supplierId": "C141675",
+     "device": "18849becdf74fe4a",
+     "footprint": "4c74f172f3060c8a"
+    }
+   },
+   "C1": {
+    "1": "",
+    "2": "",
+    "__props": {
+     "supplierId": "C91703",
+     "device": "1653427fcadf8617",
+     "footprint": "224ca3a5bb245c06"
+    }
+   }
+  },
+  "nErr": null,
+  "violations": [
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "03a7efaf00fcf00c",
+      "sheet": "025417f9d21ba3a9",
+      "name": "$2N7"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "491a52786e9ac26a",
+      "sheet": "025417f9d21ba3a9",
+      "name": "$2N8"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "e3b0ff8b9f14bd0b",
+      "sheet": "025417f9d21ba3a9",
+      "name": "$2N9"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+     {
+      "primitiveId": "b1eee7f05f41d2bf-e20",
+      "sheet": "025417f9d21ba3a9",
+      "designator": "U1",
+      "name": "5"
+     },
+     {
+      "primitiveId": "b1eee7f05f41d2bf-e24",
+      "sheet": "025417f9d21ba3a9",
+      "designator": "U1",
+      "name": "6"
+     },
+     {
+      "primitiveId": "b1eee7f05f41d2bf-e28",
+      "sheet": "025417f9d21ba3a9",
+      "designator": "U1",
+      "name": "7"
+     },
+     {
+      "primitiveId": "d3221d8b166227f8-e3",
+      "sheet": "025417f9d21ba3a9",
+      "designator": "C1",
+      "name": "1"
+     },
+     {
+      "primitiveId": "d3221d8b166227f8-e7",
+      "sheet": "025417f9d21ba3a9",
+      "designator": "C1",
+      "name": "2"
+     }
+    ]
+   }
+  ],
+  "vErr": null,
+  "passed": false,
+  "pErr": null
+ },
+ "logs": [],
+ "durationMs": 332
+}

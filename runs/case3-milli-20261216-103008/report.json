@@ -1,0 +1,234 @@
+{
+ "case": "case3-milli",
+ "started": "2026-12-16T10:30:08.972543",
+ "steps": {},
+ "checks": [
+  {
+   "rule": "RF_CF_MATCH",
+   "level": "pass",
+   "message": "带宽 10610 Hz ≥ 目标 10000 Hz（Rf=1000Ω，Cf=1.5e-08F）",
+   "location": "R1/C1"
+  },
+  {
+   "rule": "NETLIST_TIA",
+   "level": "pass",
+   "message": "TIA 接法网表与预期一致",
+   "location": "U1/R1/C1"
+  },
+  {
+   "rule": "REF_INPUT",
+   "level": "pass",
+   "message": "参比电极 +INA 接 GND",
+   "location": "U1.+INA"
+  },
+  {
+   "rule": "BOM_COMPLETE",
+   "level": "pass",
+   "message": "BOM 齐全：3 个器件均有 C 编号与 Device/Footprint",
+   "location": "BOM"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "info",
+   "message": "SHOWDANDLING：导线终点为网络符号引脚，属客户端 DRC 显示特性，网表正确，降级为提示",
+   "location": "电源/地网络符号"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "info",
+   "message": "SHOWDANDLING：导线终点为网络符号引脚，属客户端 DRC 显示特性，网表正确，降级为提示",
+   "location": "电源/地网络符号"
+  },
+  {
+   "rule": "SCH_DRC",
+   "level": "info",
+   "message": "SHOWDANDLING：导线终点为网络符号引脚，属客户端 DRC 显示特性，网表正确，降级为提示",
+   "location": "电源/地网络符号"
+  },
+  {
+   "rule": "GND_DECOUPLE",
+   "level": "info",
+   "message": "v1 最小前端无独立去耦电容：±5V 直接供电，去耦检查留待 v2（加 C2 后检查去耦电容距电源引脚距离）",
+   "location": "电源"
+  },
+  {
+   "rule": "PCB_DRC",
+   "level": "pass",
+   "message": "PCB DRC 0 违规",
+   "location": ""
+  }
+ ],
+ "exports": {
+  "gerber": {
+   "file": "EChemCase3_Gerber",
+   "size": 14974,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case3-milli-20261216-103008/exports/EChemCase3_Gerber",
+   "files": [
+    "Gerber_TopLayer.GTL",
+    "Gerber_BottomLayer.GBL",
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_BoardOutlineLayer.GKO",
+    "Gerber_DocumentLayer.GDL",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Drill_PTH_Through.DRL",
+    "Drill_PTH_Through_Via.DRL",
+    "FlyingProbeTesting.json",
+    "PCB下单必读.txt"
+   ],
+   "gtl_has_trace": true
+  },
+  "bom_pcb": {
+   "file": "EChemCase3_BOM_PCB.xlsx",
+   "size": 6967,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case3-milli-20261216-103008/exports/EChemCase3_BOM_PCB.xlsx",
+   "contains_opa2134": true
+  },
+  "bom_sch": {
+   "file": "EChemCase3_BOM_SCH.xlsx",
+   "size": 6961,
+   "path": "/home/hatch/workspace/goals/eda-agent/work/echem-agent/runs/case3-milli-20261216-103008/exports/EChemCase3_BOM_SCH.xlsx",
+   "contains_opa2134": true
+  }
+ },
+ "bury": [],
+ "selection": {
+  "opamp": "OPA2134",
+  "opamp_part": "OPA2134UA/2K5",
+  "opamp_supplier_id": "C87361",
+  "opamp_search_keyword": "OPA2134",
+  "rf_ohm": 1000.0,
+  "rf_label": "1k",
+  "cf_farad": 1.5000000000000002e-08,
+  "cf_label": "15nF",
+  "cf_max_farad": 1.5915494309189534e-08,
+  "bandwidth_hz": 10610.32953945969,
+  "target_bandwidth_hz": 10000,
+  "vout_full_scale_v": 1.0,
+  "bias_offset_v": 5e-09,
+  "bias_offset_pct_of_fs": 5e-07,
+  "resistor_search_keywords": [
+   "1k",
+   "RC0603JR-071k"
+  ],
+  "capacitor_search_keywords": [
+   "15nF"
+  ]
+ },
+ "parts": {
+  "U1": {
+   "name": "OPA2134UA/2K5",
+   "uuid": "9e59bbdd80084ca1b4a1e536ba4b443a",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C87361",
+   "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
+  },
+  "R1": {
+   "name": "RC0603JR-071KL",
+   "uuid": "2a3173fd407b45aca1273a31a032534e",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C14676",
+   "footprint": "R0603"
+  },
+  "C1": {
+   "name": "CL10B153KB8NNNC",
+   "uuid": "3651b49d4774485ca40f07d8803f976f",
+   "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+   "supplierId": "C296713",
+   "footprint": "C0603"
+  }
+ },
+ "netlist": {
+  "U1": {
+   "OUTA": "OUT",
+   "-INA": "IN",
+   "+INA": "GND",
+   "V-": "-5V",
+   "+INB": "",
+   "-INB": "",
+   "OUTB": "",
+   "V+": "+5V"
+  },
+  "R1": {
+   "1": "IN",
+   "2": "OUT"
+  },
+  "C1": {
+   "1": "OUT",
+   "2": "IN"
+  }
+ },
+ "sch_drc": {
+  "violations": [
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "d61c185b2c718da9",
+      "sheet": "6f774deae5466a4e",
+      "name": "$2N8"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "e803a0b81a1a52bc",
+      "sheet": "6f774deae5466a4e",
+      "name": "$2N9"
+     }
+    ]
+   },
+   {
+    "type": "warn",
+    "rule": "SHOWDANDLING",
+    "primitives": [
+     {
+      "primitiveId": "add99c2ec06d89e4",
+      "sheet": "6f774deae5466a4e",
+      "name": "$2N7"
+     }
+    ]
+   }
+  ],
+  "passed_strict": false
+ },
+ "pcb_netlist": {
+  "C1": {
+   "1": "OUT",
+   "2": "IN"
+  },
+  "R1": {
+   "1": "IN",
+   "2": "OUT"
+  },
+  "U1": {
+   "1": "OUT",
+   "2": "IN",
+   "3": "GND",
+   "4": "-5V",
+   "5": "",
+   "6": "",
+   "7": "",
+   "8": "+5V"
+  }
+ },
+ "pcb_drc": {
+  "drcCount": 0,
+  "drc": [],
+  "dErr": null,
+  "passed": true,
+  "pErr": null,
+  "lines": {
+   "count": 26
+  }
+ },
+ "verdict": "pass",
+ "finished": "2026-12-16T10:32:29.716058"
+}

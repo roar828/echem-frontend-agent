@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "value": "{\"ok\":true,\"value\":{\"primitiveId\":\"a4910961f0919db5\",\"designator\":\"C1\",\"x\":100,\"y\":210,\"rotation\":90,\"mirror\":false,\"subPartName\":\"0603CG150J500NT.1\",\"properties\":{\"LCSC Part Name\":\"15pF(150) ±5% 50V\",\"Supplier Part\":\"C91703\",\"Manufacturer\":\"FH(风华)\",\"Manufacturer Part\":\"0603CG150J500NT\",\"Supplier Footprint\":\"0603\",\"JLCPCB Part Class\":\"Extended Part\",\"Datasheet\":\"https://atta.szlcsc.com/upload/public/pdf/source/20170105/1483610779016.pdf\",\"Supplier\":\"LCSC\",\"Add into BOM\":\"yes\",\"Convert to PCB\":\"yes\",\"Symbol\":\"0637b48b1a99ff06\",\"Designator\":\"C1\",\"Footprint\":\"6ad5dbe6352e1324\",\"3D Model\":\"ac125912035d415993ca9572d50418b1\",\"3D Model Title\":\"C0603_L1.6-W0.8-H0.8\",\"3D Model Transform\":\"62.992,31.496,0,0,0,0,0,0,0\",\"Temperature Coefficient\":\"C0G\",\"Tolerance\":\"±5%\",\"Value\":\"15pF\",\"Voltage Rated\":\"50V\",\"Name\":\"={Value}\",\"Description\":\"温度系数:C0G;精度:±5%;容值:15pF;额定电压:50V;\",\"Device\":\"bdd708b72a9f9268\",\"Unique ID\":\"gge3\",\"Reuse Block\":\"\",\"Group ID\":\"\",\"Channel ID\":\"\"},\"pins\":[{\"pinId\":\"a4910961f0919db5-e3\",\"pinNumber\":\"1\",\"pinName\":\"1\",\"x\":100,\"y\":190},{\"pinId\":\"a4910961f0919db5-e7\",\"pinNumber\":\"2\",\"pinName\":\"2\",\"x\":100,\"y\":230}]}}",
+ "logs": [],
+ "durationMs": 6
+}

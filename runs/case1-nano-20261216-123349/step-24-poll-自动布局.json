@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "value": {
+  "status": "{\"jobId\":\"autoroute-1\",\"state\":\"completed\",\"progress\":100}",
+  "e": null
+ },
+ "logs": [],
+ "durationMs": 122
+}

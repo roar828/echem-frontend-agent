@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "value": {
+  "d1": {
+   "ok": true,
+   "id": "5a2c66713cd3f9e8"
+  },
+  "d2": {
+   "ok": true,
+   "id": "fdb16fe36801de84"
+  },
+  "d3": {
+   "ok": true,
+   "id": "73c0d6d96467b3df"
+  },
+  "d4": {
+   "ok": true,
+   "id": "98347d848703fe0c"
+  }
+ },
+ "logs": [],
+ "durationMs": 662
+}
