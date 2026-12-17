@@ -270,17 +270,23 @@
 - OPA2140 等任务候选在 OFFLINE 库内不存在；AD8606/OPA2376 在库但 5.5 V 上限已排除——不是未查，是查过不用。
 - TL072 库符号分体，v1 生成链路不放置（见“符号教训”）；如需用 TL072 上板，须另做分体符号接线。
 
-## DeepSeek 接入（待真实验证）⚠️ 已实现、未跑通真实 API（2026-12-16）
+## DeepSeek 接入 ✅ 已真实验证（2026-12-17）
 
-- 状态：**前置实现已完成，真实验证未做**。报名立项已提交，厂商栏填了 9 家
-  计划接入，首家 DeepSeek（模型 deepseek-chat）；提交作品时须有可复现的
-  运行记录，本节只记实现状态，**不谎称已验证**。
+- 状态：**已实现且已真实验证**。报名立项已于 2026-12-17 14:20 通过审核，
+  厂商栏填了 9 家计划接入，首家 DeepSeek（模型 deepseek-chat）已验证；
+  其余 8 家仍为计划接入、未验证。提交作品时须有可复现的运行记录，
+  本节即为 DeepSeek 的验证记录。
 - 模块：`echem_agent/llm_parse.py`（新增，纯标准库 urllib，不新增依赖）
   - 调 DeepSeek Chat Completions API（`https://api.deepseek.com/chat/completions`，
     模型 `deepseek-chat`，temperature=0，`response_format: {"type": "json_object"}`）；
     prompt 要求只返回一个 JSON 对象（满量程电流 nA、带宽 Hz、供电、电极数、输出电压 V）。
-  - key 只从环境变量 `DEEPSEEK_API_KEY` 读，不写进代码、文件或报告；
-    无 key 时抛 `DeepSeekError`，不调接口、不返回假结果。
+  - key 优先从环境变量 `DEEPSEEK_API_KEY` 读；无环境变量时走已存凭证的
+    调用助手（`~/workspace/custom-connectors/custom.deepseek/bin/deepseek_chat.py`，
+    凭证由 dynamic_credentials 换入，连接 custom.deepseek），不写进代码、文件或报告；
+    助手不可用时抛 `DeepSeekError`，不调接口、不返回假结果。
+  - 模型别名注意：代码里写 `deepseek-chat`，API 实际返回的 model 为
+    `deepseek-flash`——`deepseek-chat` 是 2026-07-24 退役的旧别名，
+    现由 DeepSeek-V4.1-Flash 承接，按 Flash 价格计费，调用不用改也能跑。
   - 校验：模型返回须为 JSON 对象；满量程电流必填且在 0.001 nA–1e10 nA
     （1 pA–10 A）内，带宽 1 Hz–10 MHz，输出电压 0.01–10 V，供电须匹配
     `+-数字V`/`数字V`，体系只能是 three-/two-electrode；越界/类型错/
@@ -290,7 +296,8 @@
   - 返回值与规则版同形（text/ok/params/assumptions/questions/warnings），
     另加 source="deepseek"、model="deepseek-chat"。
   - `nl_parse.parse_with_llm()` 已改为委托给本模块（不再抛 NotImplementedError）；
-    无 key 时抛 `DeepSeekError`（`tests/test_nl_parse.py` 的旧单测已同步改写）。
+    助手不可用时抛 `DeepSeekError`（`tests/test_nl_parse.py` 与
+    `tests/test_llm_parse.py` 的旧“无 key 报错”单测已同步改写为助手不可用时报错）。
 - 入口：`run_case.py` 新增 `--llm deepseek`（只与 `--text` / `--text-file` 联用，
   与案例 JSON 联用时 argparse 直接报错）。`llm_parse.parse_with_fallback()`：
   先走 DeepSeek，失败（无 key、网络错、返回不合规）或返回 ok=False 时明确
@@ -298,23 +305,35 @@
   与 `llm_fallback_reason`，解析失败的报告 verdict 仍为 parse_failed。
 - 单测：`tests/test_llm_parse.py` 新增 16 项，全部用 stub 注入，不调真实 API：
   正常返回、带 ```json 代码块的返回、4 项默认值记录、电流缺失追问、非 JSON 报错、
-  电流越界报错、体系不合规报错、响应缺 choices 报错、网络失败报错、无 key 报错、
+  电流越界报错、体系不合规报错、响应缺 choices 报错、网络失败报错、助手不可用报错、
   `parse_with_llm` 委托、网络失败回落、返回不合规回落、未通过回落、正常不回落、
   规则版直通。`python3 run_tests.py` **73/73 通过**
   （原 57 项 + DeepSeek 16 项；无 key 干跑 `parse_with_fallback(..., llm='deepseek')`
   已验证回落到规则版并给出 100 nA 解析）。
-- 仍缺的真实验证（key 到后做，按顺序）：
-  1. 填 key（安全页，不写进聊天/文件）：用户在 DeepSeek 安全入口填 API key。
-  2. 只跑解析不启动客户端：
-     `DEEPSEEK_API_KEY=... python3 -c "from echem_agent.llm_parse import parse_with_deepseek; print(parse_with_deepseek('三电极体系，测 ±100 nA 的微电流，带宽 1 kHz，±5 V 供电'))"`
-     预期 ok=True、params 与规则版一致（100 nA / 1000 Hz / +-5V / 三电极 / 1.0 V）。
-  3. 全链路实测（启动 EDA 客户端，约 2–3 分钟）：
-     `DEEPSEEK_API_KEY=... python3 run_case.py --text "三电极体系，测 ±100 nA 的微电流，带宽 1 kHz，±5 V 供电" --llm deepseek`
-     预期报告 `runs/nl-text-<时间戳>/report.json` 里 `nl_parse.parse_source="deepseek"`、
-     `llm_fallback_reason=null`、verdict=pass；把报告号与结果补进本节，并同步
-     README 与报名文案里“大模型解析”的表述（届时才能写“已验证”，现在不行）。
-  4. 回落实测（可选）：去掉 key 再跑同一条命令，预期回落到规则版、
-     `parse_source="rule"` 且 `llm_fallback_reason` 写明无 key。
+- 真实验证（2026-12-17，已跑通，复现命令）：
+  1. 只跑解析，不启动客户端：
+     `python3 -c "from echem_agent.llm_parse import parse_with_deepseek; print(parse_with_deepseek('三电极体系，测 ±100 nA 的微电流，带宽 1 kHz，±5 V 供电'))"`
+     （走已存凭证的调用助手，不用在环境变量里放 key）
+     结果 ok=True，params 与规则版一致：100 nA / 1000 Hz / +-5V /
+     三电极 / 1.0 V（输出电压为默认假设，模型未写时记假设）；
+     本次调用 usage：prompt 111 + completion 43 = 154 tokens，
+     API 返回 model 为 `deepseek-flash`。
+  2. 全链路实测（启动 EDA 客户端，约 2–3 分钟）：
+     `python3 run_case.py --text "三电极体系，测 ±100 nA 的微电流，带宽 1 kHz，±5 V 供电" --llm deepseek`
+     报告 `runs/nl-text-20261217-063511/report.json`：
+     verdict=pass，`nl_parse.parse_source="deepseek"`、
+     `llm_fallback_reason=null`（未回落，DeepSeek 解析全程生效）；
+     选型 OPA2134UA/2K5（C87361）+ 10 MΩ（C141675）+ 15 pF（C91703），
+     带宽 1061 Hz；14 项检查 13 pass + 1 info（地划分为 info，v1 无数字部分）；
+     PCB DRC 0 违规；Gerber 16,148 字节 + PCB BOM 7,055 字节 + SCH BOM 7,051 字节；
+     Python 仿真带宽 1061 Hz，输入折合噪声占满量程 0.0016%。
+  3. 边界（诚实记录）：本次全链路仿真只跑了 Python 仿真，
+     ngspice 交叉验证**未跑**（报告 simulation.method 写
+     “python-ac+noise (ngspice 未跑)”，原因是本机未装 ngspice），
+     不要写成 ngspice 已验证；如需补，装好 ngspice 后用 `run_sim.py` 重跑。
+  4. 回落实测（可选，未做）：去掉已存凭证再跑同一条命令，预期回落到规则版、
+     `parse_source="rule"` 且 `llm_fallback_reason` 写明原因；单测里
+     网络失败/返回不合规的回落路径已覆盖（stub 注入）。
 - 边界：DeepSeek 解析只负责把自由文本转成结构化参数，下游选型/体检/仿真/
   生成链路不变；模型幻觉由范围校验兜底，但校验拦不住“数值在合理范围内
   却是错的”这种情况（例如把 100 nA 听成 100 uA），关键参数仍建议人工核对

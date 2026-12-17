@@ -122,30 +122,38 @@ def test_llm_deepseek_network_error_raises():
         raise AssertionError("网络失败应抛 DeepSeekError")
 
 
-def test_llm_deepseek_no_key_raises():
-    """无 key：明确报错，不调接口。"""
+def test_llm_deepseek_no_key_uses_helper_or_raises():
+    """无环境变量 key：走已存凭证的调用助手；助手不可用时明确报错。"""
+    import echem_agent.llm_parse as llm_mod
     old = os.environ.pop("DEEPSEEK_API_KEY", None)
+    old_helper = llm_mod.DEEPSEEK_HELPER
+    llm_mod.DEEPSEEK_HELPER = "/nonexistent/deepseek_chat.py"
     try:
         parse_with_deepseek(TEXT)
     except DeepSeekError as e:
-        assert "DEEPSEEK_API_KEY" in str(e), e
+        assert "助手" in str(e), e
     else:
-        raise AssertionError("无 key 应抛 DeepSeekError")
+        raise AssertionError("助手不可用时应抛 DeepSeekError")
     finally:
+        llm_mod.DEEPSEEK_HELPER = old_helper
         if old is not None:
             os.environ["DEEPSEEK_API_KEY"] = old
 
 
 def test_llm_parse_with_llm_delegates():
-    """nl_parse.parse_with_llm 已委托给 DeepSeek：无 key 时明确报错。"""
+    """nl_parse.parse_with_llm 已委托给 DeepSeek：助手不可用时明确报错。"""
+    import echem_agent.llm_parse as llm_mod
     old = os.environ.pop("DEEPSEEK_API_KEY", None)
+    old_helper = llm_mod.DEEPSEEK_HELPER
+    llm_mod.DEEPSEEK_HELPER = "/nonexistent/deepseek_chat.py"
     try:
         nl_parse.parse_with_llm("测100纳安")
     except DeepSeekError:
         pass
     else:
-        raise AssertionError("无 key 时 parse_with_llm 应抛 DeepSeekError")
+        raise AssertionError("助手不可用时 parse_with_llm 应抛 DeepSeekError")
     finally:
+        llm_mod.DEEPSEEK_HELPER = old_helper
         if old is not None:
             os.environ["DEEPSEEK_API_KEY"] = old
 

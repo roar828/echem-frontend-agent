@@ -1,13 +1,14 @@
 """大模型解析：DeepSeek Chat Completions API -> 结构化 TIA 参数。
 
-状态（2026-12-16）：接口已实现，**尚未真实验证**——用户 API key 还没
-填进来，本机未调过一次真实 DeepSeek API。默认解析仍是规则版
+状态（2026-12-17）：已真实验证——DeepSeek key 已存进安全存储（连接
+custom.deepseek），本机已调通一次真实 DeepSeek API。默认解析仍是规则版
 （`nl_parse.parse_natural_language()`）；只有显式 `--llm deepseek` 时
 才走本模块，失败时明确记录并回落到规则版，不静默。
 
-只用 Python 标准库（urllib），不新增依赖。API key 只从环境变量
-`DEEPSEEK_API_KEY` 读，绝不写进代码、文件或报告；key 缺失时明确报错，
-不拿假 key、不用空 key 去调接口。
+只用 Python 标准库（urllib），不新增依赖。API key 优先从环境变量
+`DEEPSEEK_API_KEY` 读；无环境变量时走已存凭证的调用助手
+（`~/workspace/custom-connectors/custom.deepseek/bin/deepseek_chat.py`，
+凭证由 dynamic_credentials 换入）。key 绝不写进代码、文件或报告。
 
 调用：POST https://api.deepseek.com/chat/completions
   模型：deepseek-chat
@@ -35,6 +36,7 @@
 import json
 import os
 import re
+import subprocess
 import urllib.error
 import urllib.request
 
@@ -47,6 +49,10 @@ from echem_agent.nl_parse import (
 
 DEEPSEEK_API_URL = "https://api.deepseek.com/chat/completions"
 DEEPSEEK_MODEL = "deepseek-chat"
+# 已存凭证的调用助手（custom.deepseek 连接）：无环境变量 key 时走它，
+# 凭证由 dynamic_credentials 换入，绝不经环境变量、参数或文件。
+DEEPSEEK_HELPER = os.path.expanduser(
+    "~/workspace/custom-connectors/custom.deepseek/bin/deepseek_chat.py")
 
 # 合理性范围：超出即判模型返回不合规，报错不静默猜值
 CURRENT_NA_MIN = 0.001    # 1 pA
@@ -196,6 +202,28 @@ def _validate_and_build(text: str, obj: dict) -> dict:
             "warnings": warnings, "source": "deepseek", "model": DEEPSEEK_MODEL}
 
 
+def _helper_request(payload: dict, _api_key=None) -> dict:
+    """经已存凭证的助手调 DeepSeek（无环境变量 key 时用）。
+
+    凭证由助手内部的 dynamic_credentials 换入，不经本进程的环境变量、
+    参数或文件；helper 失败时把 stderr 摘要包成 DeepSeekError。
+    """
+    try:
+        proc = subprocess.run(
+            ["python3", DEEPSEEK_HELPER],
+            input=json.dumps(payload).encode("utf-8"),
+            capture_output=True, timeout=90)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise DeepSeekError(f"DeepSeek 调用助手失败：{type(e).__name__}: {e}")
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", "ignore").strip()[-300:]
+        raise DeepSeekError(f"DeepSeek 调用助手退出码 {proc.returncode}：{err}")
+    try:
+        return json.loads(proc.stdout.decode("utf-8"))
+    except json.JSONDecodeError as e:
+        raise DeepSeekError(f"DeepSeek 调用助手返回不是合法 JSON：{e}")
+
+
 def _default_request(payload: dict, api_key: str) -> dict:
     """默认的真实 HTTP 调用（urllib 标准库）。测试时用 request_fn 注入。"""
     data = json.dumps(payload).encode("utf-8")
@@ -230,9 +258,29 @@ def parse_with_deepseek(text: str, api_key=None, request_fn=None,
                 "warnings": [], "source": "deepseek", "model": model}
     key = api_key or os.environ.get("DEEPSEEK_API_KEY")
     if not key:
-        raise DeepSeekError(
-            "未设置 DEEPSEEK_API_KEY：请在环境变量里设置 DeepSeek API key 后再用 --llm deepseek；"
-            "key 只从环境变量读，不写进代码或文件")
+        # 无环境变量 key 时走已存凭证的调用助手；助手不可用时才报错。
+        call = request_fn or _helper_request
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": text},
+            ],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            resp = call(payload, None)
+        except DeepSeekError:
+            raise
+        except Exception as e:
+            raise DeepSeekError(f"DeepSeek API 调用失败：{type(e).__name__}: {e}")
+        try:
+            content = resp["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            raise DeepSeekError(f"DeepSeek 响应结构不合规（缺 choices[0].message.content）：{str(resp)[:300]!r}")
+        obj = _extract_json(content)
+        return _validate_and_build(text, obj)
     payload = {
         "model": model,
         "messages": [

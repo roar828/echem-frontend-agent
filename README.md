@@ -7,7 +7,7 @@
 自然语言解析已支持（规则版）：自由文本 → 结构化参数 → 生成 → 体检 → 导出，
 全链路已真实跑通（见下文“自然语言输入”）；解析边界见 `echem_agent/nl_parse.py`
 的模块说明：规则覆盖 nA/uA/mA、Hz/kHz、±供电与三/两电极关键词，
-满量程电流缺失或模糊（如“几十纳安”）时明确追问、不静默猜值；大模型解析接口已实现（DeepSeek，见下文“DeepSeek 接入（待真实验证）”），默认仍为规则版。
+满量程电流缺失或模糊（如“几十纳安”）时明确追问、不静默猜值；大模型解析已真实验证（DeepSeek，见下文“DeepSeek 接入（已真实验证）”），默认仍为规则版。
 优化 3 已支持多运放自动挑型（OPA2134/TL072/LF353）、多量程切换评估
 （100 nA/10 uA/1 mA 三档）与去耦/地检查（见下文“多运放、多量程与去耦（优化 3）”）。
 
@@ -37,8 +37,9 @@ Agent 经嘉立创 EDA Pro 客户端 CLI（`lceda-pro`，V4.1.128，OFFLINE 本�
 # 自然语言输入（规则版解析）：与案例 1 同等参数，自由文本 → 参数 → 生成全链路
 python3 run_case.py --text "三电极体系，测 ±100 nA 的微电流，带宽 1 kHz，±5 V 供电"
 # 也可以从文本文件读入：python3 run_case.py --text-file 需求.txt
-# 大模型解析（DeepSeek，待真实验证）：先走 deepseek-chat，失败时明确记录并回落到规则版
-#   DEEPSEEK_API_KEY=... python3 run_case.py --text "三电极，测 ±100 nA，带宽 1kHz，±5V" --llm deepseek
+# 大模型解析（DeepSeek，已真实验证 2026-12-17）：先走 deepseek-chat（实际返回 deepseek-flash），失败时明确记录并回落到规则版
+#   python3 run_case.py --text "三电极，测 ±100 nA，带宽 1kHz，±5V" --llm deepseek
+#   验证报告 runs/nl-text-20261217-063511/report.json（verdict=pass，parse_source="deepseek"）
 # 模糊输入（例：“电流大概几十纳安”）会明确追问、不启动 CLI，退出码 2
 
 # 案例 1：nA 级微电流 TIA（JSON 参数版，需本机已装 JLCEDA Pro 4.1.128 Linux 客户端，
@@ -46,7 +47,7 @@ python3 run_case.py --text "三电极体系，测 ±100 nA 的微电流，带宽
 python3 run_case.py cases/case1-nano.json
 
 # 只跑纯 Python 的选型 / 体检规则 / 自然语言解析 / 仿真验证单测（不用客户端；本机未装 pytest 时用自带运行器）
-python3 run_tests.py  # 57 项：选型与体检规则 9 项 + 自然语言解析 18 项 + 仿真验证 8 项 + 选型与量程 22 项
+python3 run_tests.py  # 73 项：选型与体检规则 9 项 + 自然语言解析 18 项 + 仿真验证 8 项 + 选型与量程 22 项 + DeepSeek 解析 16 项
 # 已装 pytest 时也可：python3 -m pytest tests/ -q
 
 # 只跑选型 + 仿真验证（不用客户端；写 runs/<案例名>-sim-<时间戳>/report.json）
@@ -72,9 +73,12 @@ python3 run_sim.py cases/case1-nano.json
 - 边界：规则版只认已列出的单位与关键词写法，不理解同义词、口语化表达
   （如“测得很小很小的电流”）和复杂句式；供电若解析为非 ±5V 会记 warning——
   v1 生成链路仍按 ±5V 接法画电源符号，单电源接法尚未实现；
-  大模型解析接口已实现（DeepSeek，`echem_agent/llm_parse.py`，模型 deepseek-chat）：
-  `parse_with_llm()` 委托给它，key 从环境变量 `DEEPSEEK_API_KEY` 读；
-  截至 2026-12-16 尚未真实验证（用户 key 还没填，本机未调过一次真实 API），
+  大模型解析已真实验证（DeepSeek，`echem_agent/llm_parse.py`，模型 deepseek-chat，
+  实际返回 deepseek-flash——deepseek-chat 是 2026-07-24 退役的旧别名，现由 Flash 承接）：
+  `parse_with_llm()` 委托给它，key 优先从环境变量 `DEEPSEEK_API_KEY` 读，
+  无环境变量时走已存凭证的调用助手（见 acceptance.md“DeepSeek 接入”一节）；
+  2026-12-17 全链路真实跑通（`runs/nl-text-20261217-063511/report.json`，
+  verdict=pass，`parse_source="deepseek"`，未回落；本次 ngspice 交叉验证未跑），
   默认解析仍为规则版，只有显式 `--llm deepseek` 时才走大模型，失败时明确记录并回落到规则版。
 
 ## 仿真验证（优化 2，2026-12-16 新增）

@@ -147,23 +147,27 @@ def test_nl_to_case_rejects_unparsed():
 
 
 def test_nl_llm_not_connected():
-    """大模型接口已接 DeepSeek 但 key 未设置：调用须明确报错，不返回假结果。
+    """大模型接口已接 DeepSeek；无环境变量 key 且调用助手不可用时明确报错。
 
-    （2026-12-16 前置实现：parse_with_llm() 不再抛 NotImplementedError，
-    而是委托给 llm_parse.parse_with_deepseek()；无 key 时抛 DeepSeekError。
-    真实验证待 key 到后做，见 acceptance.md“DeepSeek 接入（待真实验证）”。）
+    （2026-12-17 真实验证：key 已存进安全存储，无环境变量时走已存凭证的
+    调用助手，真实调通；助手路径被指到不存在的位置时抛 DeepSeekError，
+    不返回假结果。）
     """
     import os
 
+    import echem_agent.llm_parse as llm_mod
     from echem_agent.llm_parse import DeepSeekError
 
     old = os.environ.pop("DEEPSEEK_API_KEY", None)
+    old_helper = llm_mod.DEEPSEEK_HELPER
+    llm_mod.DEEPSEEK_HELPER = "/nonexistent/deepseek_chat.py"
     try:
         nl_parse.parse_with_llm("测100纳安")
     except DeepSeekError:
         pass
     else:
-        raise AssertionError("无 key 时 parse_with_llm 应抛 DeepSeekError")
+        raise AssertionError("助手不可用时 parse_with_llm 应抛 DeepSeekError")
     finally:
+        llm_mod.DEEPSEEK_HELPER = old_helper
         if old is not None:
             os.environ["DEEPSEEK_API_KEY"] = old
